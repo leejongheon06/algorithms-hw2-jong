@@ -104,6 +104,16 @@ class ShortenerTests(unittest.TestCase):
                 with self.assertRaises(KeyError):
                     self.shortener.expand(code)
 
+    def test_duplicate_url_does_not_consume_code(self):
+        url = "https://example.com/first"
+
+        self.assertEqual(self.shortener.shorten(url), "0")
+        self.assertEqual(self.shortener.shorten(url), "0")
+        self.assertEqual(
+            self.shortener.shorten("https://example.com/second"),
+            "1",
+        )
+        self.assertEqual(self.shortener.expand("0"), url)
 
 if __name__ == "__main__":
     unittest.main()

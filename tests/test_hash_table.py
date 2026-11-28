@@ -83,6 +83,19 @@ class HashTableTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             1 in table
 
+    def test_horner_hash_multiple_characters(self):
+        table = HashTable(capacity=97, max_load=None)
+        table.put("ab", "value")
+
+        self.assertEqual(table.find("ab"), ("value", 1))
+        self.assertEqual(table.find("b"), (None, 1))
+        self.assertEqual(table.find("ba"), (None, 0))
+
+    def test_rejects_non_integer_capacity(self):
+        for capacity in (1.5, "8"):
+            with self.subTest(capacity=capacity):
+                with self.assertRaises((TypeError, ValueError)):
+                    HashTable(capacity=capacity)
 
 if __name__ == "__main__":
     unittest.main()
