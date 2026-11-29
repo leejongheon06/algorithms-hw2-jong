@@ -5,18 +5,34 @@ from html import escape
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qsl, urlsplit
 
+from src.linear_probing import LinearProbingHashTable
 from src.shortener import Shortener
 
 
 MAX_FORM_BYTES = 16_384
 
 
+class _ShortenerHTTPServer(ThreadingHTTPServer):
+    def __init__(
+        self,
+        host: str,
+        port: int,
+        handler: type[BaseHTTPRequestHandler],
+        shortener: Shortener,
+    ):
+        self.shortener = shortener
+        super().__init__((host, port), handler)
+
+
 def create_server(
     host: str = "0.0.0.0",
     port: int = 8000,
     shortener: Shortener | None = None,
+    method: str = "chaining",
 ) -> ThreadingHTTPServer:
-    active_shortener = shortener if shortener is not None else Shortener()
+    active_shortener = (
+        shortener if shortener is not None else Shortener(method=method)
+    )
 
     class ShortenerHandler(BaseHTTPRequestHandler):
         def _send_page(self, status: int, title: str, content: str) -> None:
@@ -222,6 +238,9 @@ def create_server(
 
         def _table_content(self, base_url: str) -> str:
             table = active_shortener.url_to_code
+            if isinstance(table, LinearProbingHashTable):
+                return self._linear_table_content(table, base_url)
+
             sections = [
                 f"<p>용량: {table.capacity} · 전체 항목: {len(table)}</p>",
                 "<p>각 버킷은 연결 리스트이며, 여러 노드가 있는 버킷은 "
@@ -287,16 +306,79 @@ def create_server(
                 )
             return "".join(sections)
 
-    return ThreadingHTTPServer((host, port), ShortenerHandler)
+        def _linear_table_content(
+            self,
+            table: LinearProbingHashTable,
+            base_url: str,
+        ) -> str:
+            sections = [
+                f"<p>방식: 선형 탐지 · 용량: {table.capacity} · "
+                f"전체 항목: {len(table)}</p>",
+                "<p>충돌하면 다음 칸을 확인하고, 마지막 칸 다음에는 0번 칸을 "
+                "확인합니다. 모든 칸과 각 저장 키를 찾을 때의 탐색 순서를 표시합니다.</p>",
+            ]
+            for slot_index, entry in enumerate(table.slots):
+                if entry is None:
+                    sections.append(
+                        f'<section class="bucket"><h2>Slot {slot_index} · '
+                        "slot: empty</h2><p>NULL</p></section>"
+                    )
+                    continue
+                code = entry.value
+                if not isinstance(code, str):
+                    raise TypeError("stored short code must be a string")
+                url = entry.key
+                initial_index = table.hash_key(url)
+                probe_sequence = table.probe_sequence(url)
+                if not probe_sequence or probe_sequence[-1] != slot_index:
+                    raise RuntimeError("stored key has an invalid probe sequence")
+                short_url = f"{base_url}/{code}"
+                sections.append(
+                    f'<section class="bucket"><h2>Slot {slot_index} · '
+                    "slot: occupied</h2>"
+                    f'<article class="node"><dl>'
+                    f"<dt>URL key</dt><dd>{escape(url)}</dd>"
+                    f"<dt>Short code</dt><dd>{escape(code)}</dd>"
+                    f'<dt>Short link</dt><dd><a href="'
+                    f'{escape(short_url, quote=True)}">'
+                    f"{escape(short_url)}</a></dd>"
+                    f"<dt>Initial hash index</dt><dd>{initial_index}</dd>"
+                    "<dt>Probe sequence</dt><dd>"
+                    f"{' → '.join(str(index) for index in probe_sequence)}</dd>"
+                    f"<dt>Probes inspected</dt><dd>{len(probe_sequence)}</dd>"
+                    f"<dt>Final slot</dt><dd>{slot_index}</dd>"
+                    "</dl><details><summary>Horner hash calculation</summary>"
+                    f"<p>h = (h * 31 + ord(character)) % {table.capacity}</p>"
+                    "<ol>"
+                )
+                for character, previous, current in table.hash_steps(url):
+                    formula = (
+                        f"({previous} * 31 + ord({character!r})) "
+                        f"% {table.capacity} = {current}"
+                    )
+                    sections.append(f"<li><code>{escape(formula)}</code></li>")
+                sections.append("</ol></details></article></section>")
+            return "".join(sections)
+
+    return _ShortenerHTTPServer(host, port, ShortenerHandler, active_shortener)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run the URL shortener web server.")
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument(
+        "--method",
+        choices=("chaining", "linear"),
+        default="chaining",
+    )
     arguments = parser.parse_args()
 
-    server = create_server(host=arguments.host, port=arguments.port)
+    server = create_server(
+        host=arguments.host,
+        port=arguments.port,
+        method=arguments.method,
+    )
     print(f"URL shortener listening on http://{arguments.host}:{arguments.port}")
     try:
         server.serve_forever()

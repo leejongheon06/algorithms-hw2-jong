@@ -4,12 +4,20 @@ from urllib.parse import urlsplit
 
 from src.base62 import encode
 from src.hash_table import HashTable
+from src.linear_probing import LinearProbingHashTable
 
 
 class Shortener:
-    def __init__(self):
-        self.url_to_code = HashTable()
-        self.code_to_url = HashTable()
+    def __init__(self, method: str = "chaining"):
+        if method == "chaining":
+            table_type = HashTable
+        elif method == "linear":
+            table_type = LinearProbingHashTable
+        else:
+            raise ValueError("method must be 'chaining' or 'linear'")
+        self.method = method
+        self.url_to_code = table_type()
+        self.code_to_url = table_type()
         self._next_id = 0
 
     @staticmethod

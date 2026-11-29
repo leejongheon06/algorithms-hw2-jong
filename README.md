@@ -35,18 +35,26 @@
 | --- | --- |
 | 테스트 | `make test` |
 | 웹 서버 (포트 8000) | `make serve` |
-| 충돌 실험 | `make experiment` |
+| 체이닝·선형 탐지 비교 실험 | `make experiment` |
 | 놓친 단계 따라잡기 | `sh tools/catchup.sh <단계 번호>` |
 
 외부 라이브러리는 쓰지 않습니다. Python 표준 모듈만으로 충분합니다.
 
 ## URL 단축 웹 서비스
 
-`make serve`를 실행하면 포트 8000에서 웹 서비스를 시작합니다. `/`에서 URL을
-입력해 단축하고, 만들어진 링크를 열면 원래 URL로 이동합니다. `/table`에는
-버킷별 체인, 노드 정보와 펼쳐 볼 수 있는 호너 해시 계산 과정이 표시됩니다.
-프록시를 통과하는 경우 서비스는 `X-Forwarded-Host`와 `X-Forwarded-Proto`를
-사용해 외부에서 열 수 있는 짧은 링크를 만듭니다.
+`make serve`를 실행하면 기존 개별 체이닝 방식으로 포트 8000에서 서비스를
+시작합니다. 선형 탐지 방식은 `make serve METHOD=linear`로 실행합니다.
+`/`에서 URL을 입력해 단축하고, 만들어진 링크를 열면 원래 URL로 이동합니다.
+`/table`에는 선택한 방식의 내부 구조와 펼쳐 볼 수 있는 호너 해시 계산 과정이
+표시됩니다. 선형 탐지 화면은 모든 칸과 최초 해시 인덱스, 실제 탐색 순서·횟수,
+최종 저장 위치를 보여 줍니다. 프록시를 통과하는 경우
+`X-Forwarded-Host`와 `X-Forwarded-Proto`를 사용해 외부에서 열 수 있는 링크를
+만듭니다.
+
+`make experiment`는 6단계 개별 체이닝 실험과 추가 과제의 체이닝·선형 탐지
+비교를 모두 실행합니다. 기존 결과는 `experiments/results.csv`와
+`experiments/results.svg`에, 비교 결과는 `experiments/comparison.csv`와
+`experiments/comparison.svg`에 저장됩니다.
 
 ## 로컬에서 하기
 

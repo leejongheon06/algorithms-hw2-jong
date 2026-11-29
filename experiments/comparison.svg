@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="780" viewBox="0 0 1000 780">
+<style>
+text{font-family:Arial,sans-serif;fill:#222}
+.title{font-size:17px;font-weight:bold}
+.tick,.legend{font-size:11px}
+.axis-label{font-size:13px}
+.grid{stroke:#ddd;stroke-width:1}
+.axis{stroke:#333;stroke-width:1.2}
+</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="500" y="30" class="title" text-anchor="middle">Chaining vs. linear probing</text>
+<text x="90" y="70" class="title">Successful searches</text>
+<line x1="560" y1="68" x2="584" y2="68" stroke="#1769aa" stroke-width="2.5"/>
+<text x="590" y="72" class="legend">Chaining measured</text>
+<line x1="760" y1="68" x2="784" y2="68" stroke="#1769aa" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="790" y="72" class="legend">Chaining theory</text>
+<line x1="560" y1="90" x2="584" y2="90" stroke="#e07a1f" stroke-width="2.5"/>
+<text x="590" y="94" class="legend">Linear measured</text>
+<line x1="760" y1="90" x2="784" y2="90" stroke="#e07a1f" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="790" y="94" class="legend">Linear theory</text>
+<line x1="90" y1="333.00" x2="950" y2="333.00" class="grid"/>
+<text x="80" y="337.00" class="tick" text-anchor="end">0</text>
+<line x1="90" y1="296.33" x2="950" y2="296.33" class="grid"/>
+<text x="80" y="300.33" class="tick" text-anchor="end">1</text>
+<line x1="90" y1="259.67" x2="950" y2="259.67" class="grid"/>
+<text x="80" y="263.67" class="tick" text-anchor="end">2</text>
+<line x1="90" y1="223.00" x2="950" y2="223.00" class="grid"/>
+<text x="80" y="227.00" class="tick" text-anchor="end">3</text>
+<line x1="90" y1="186.33" x2="950" y2="186.33" class="grid"/>
+<text x="80" y="190.33" class="tick" text-anchor="end">4</text>
+<line x1="90" y1="149.67" x2="950" y2="149.67" class="grid"/>
+<text x="80" y="153.67" class="tick" text-anchor="end">5</text>
+<line x1="90" y1="113.00" x2="950" y2="113.00" class="grid"/>
+<text x="80" y="117.00" class="tick" text-anchor="end">6</text>
+<line x1="90" y1="113" x2="90" y2="333" class="axis"/>
+<line x1="90" y1="333" x2="950" y2="333" class="axis"/>
+<text x="24" y="223.00" class="axis-label" text-anchor="middle" transform="rotate(-90 24 223.00)">Average probes</text>
+<text x="520.00" y="363" class="axis-label" text-anchor="middle">Load factor (alpha)</text>
+<line x1="90.00" y1="333" x2="90.00" y2="338" class="axis"/>
+<text x="90.00" y="352" class="tick" text-anchor="middle">0.1</text>
+<line x1="197.50" y1="333" x2="197.50" y2="338" class="axis"/>
+<text x="197.50" y="352" class="tick" text-anchor="middle">0.2</text>
+<line x1="305.00" y1="333" x2="305.00" y2="338" class="axis"/>
+<text x="305.00" y="352" class="tick" text-anchor="middle">0.3</text>
+<line x1="412.50" y1="333" x2="412.50" y2="338" class="axis"/>
+<text x="412.50" y="352" class="tick" text-anchor="middle">0.4</text>
+<line x1="520.00" y1="333" x2="520.00" y2="338" class="axis"/>
+<text x="520.00" y="352" class="tick" text-anchor="middle">0.5</text>
+<line x1="627.50" y1="333" x2="627.50" y2="338" class="axis"/>
+<text x="627.50" y="352" class="tick" text-anchor="middle">0.6</text>
+<line x1="735.00" y1="333" x2="735.00" y2="338" class="axis"/>
+<text x="735.00" y="352" class="tick" text-anchor="middle">0.7</text>
+<line x1="842.50" y1="333" x2="842.50" y2="338" class="axis"/>
+<text x="842.50" y="352" class="tick" text-anchor="middle">0.8</text>
+<line x1="950.00" y1="333" x2="950.00" y2="338" class="axis"/>
+<text x="950.00" y="352" class="tick" text-anchor="middle">0.9</text>
+<polyline points="90.00,294.00 197.50,292.66 305.00,291.59 412.50,289.32 520.00,287.34 627.50,285.58 735.00,283.66 842.50,281.75 950.00,280.01" fill="none" stroke="#1769aa" stroke-width="2.5"/>
+<circle cx="90.00" cy="294.00" r="3" fill="#1769aa"/>
+<circle cx="197.50" cy="292.66" r="3" fill="#1769aa"/>
+<circle cx="305.00" cy="291.59" r="3" fill="#1769aa"/>
+<circle cx="412.50" cy="289.32" r="3" fill="#1769aa"/>
+<circle cx="520.00" cy="287.34" r="3" fill="#1769aa"/>
+<circle cx="627.50" cy="285.58" r="3" fill="#1769aa"/>
+<circle cx="735.00" cy="283.66" r="3" fill="#1769aa"/>
+<circle cx="842.50" cy="281.75" r="3" fill="#1769aa"/>
+<circle cx="950.00" cy="280.01" r="3" fill="#1769aa"/>
+<polyline points="90.00,294.50 197.50,292.66 305.00,290.83 412.50,289.00 520.00,287.17 627.50,285.33 735.00,283.50 842.50,281.67 950.00,279.83" fill="none" stroke="#1769aa" stroke-width="2.5" stroke-dasharray="6 4"/>
+<polyline points="90.00,293.91 197.50,292.26 305.00,289.94 412.50,285.25 520.00,278.54 627.50,270.62 735.00,256.80 842.50,229.41 950.00,159.36" fill="none" stroke="#e07a1f" stroke-width="2.5"/>
+<circle cx="90.00" cy="293.91" r="3" fill="#e07a1f"/>
+<circle cx="197.50" cy="292.26" r="3" fill="#e07a1f"/>
+<circle cx="305.00" cy="289.94" r="3" fill="#e07a1f"/>
+<circle cx="412.50" cy="285.25" r="3" fill="#e07a1f"/>
+<circle cx="520.00" cy="278.54" r="3" fill="#e07a1f"/>
+<circle cx="627.50" cy="270.62" r="3" fill="#e07a1f"/>
+<circle cx="735.00" cy="256.80" r="3" fill="#e07a1f"/>
+<circle cx="842.50" cy="229.41" r="3" fill="#e07a1f"/>
+<circle cx="950.00" cy="159.36" r="3" fill="#e07a1f"/>
+<polyline points="90.00,294.30 197.50,291.75 305.00,288.48 412.50,284.11 520.00,278.01 627.50,268.83 735.00,253.56 842.50,223.04 950.00,131.20" fill="none" stroke="#e07a1f" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="90" y="427" class="title">Unsuccessful searches</text>
+<line x1="560" y1="425" x2="584" y2="425" stroke="#1769aa" stroke-width="2.5"/>
+<text x="590" y="429" class="legend">Chaining measured</text>
+<line x1="760" y1="425" x2="784" y2="425" stroke="#1769aa" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="790" y="429" class="legend">Chaining theory</text>
+<line x1="560" y1="447" x2="584" y2="447" stroke="#e07a1f" stroke-width="2.5"/>
+<text x="590" y="451" class="legend">Linear measured</text>
+<line x1="760" y1="447" x2="784" y2="447" stroke="#e07a1f" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="790" y="451" class="legend">Linear theory</text>
+<line x1="90" y1="690.00" x2="950" y2="690.00" class="grid"/>
+<text x="80" y="694.00" class="tick" text-anchor="end">0</text>
+<line x1="90" y1="651.18" x2="950" y2="651.18" class="grid"/>
+<text x="80" y="655.18" class="tick" text-anchor="end">9</text>
+<line x1="90" y1="612.35" x2="950" y2="612.35" class="grid"/>
+<text x="80" y="616.35" class="tick" text-anchor="end">18</text>
+<line x1="90" y1="573.53" x2="950" y2="573.53" class="grid"/>
+<text x="80" y="577.53" class="tick" text-anchor="end">27</text>
+<line x1="90" y1="534.71" x2="950" y2="534.71" class="grid"/>
+<text x="80" y="538.71" class="tick" text-anchor="end">36</text>
+<line x1="90" y1="495.88" x2="950" y2="495.88" class="grid"/>
+<text x="80" y="499.88" class="tick" text-anchor="end">45</text>
+<line x1="90" y1="470.00" x2="950" y2="470.00" class="grid"/>
+<text x="80" y="474.00" class="tick" text-anchor="end">51</text>
+<line x1="90" y1="470" x2="90" y2="690" class="axis"/>
+<line x1="90" y1="690" x2="950" y2="690" class="axis"/>
+<text x="24" y="580.00" class="axis-label" text-anchor="middle" transform="rotate(-90 24 580.00)">Average probes</text>
+<text x="520.00" y="720" class="axis-label" text-anchor="middle">Load factor (alpha)</text>
+<line x1="90.00" y1="690" x2="90.00" y2="695" class="axis"/>
+<text x="90.00" y="709" class="tick" text-anchor="middle">0.1</text>
+<line x1="197.50" y1="690" x2="197.50" y2="695" class="axis"/>
+<text x="197.50" y="709" class="tick" text-anchor="middle">0.2</text>
+<line x1="305.00" y1="690" x2="305.00" y2="695" class="axis"/>
+<text x="305.00" y="709" class="tick" text-anchor="middle">0.3</text>
+<line x1="412.50" y1="690" x2="412.50" y2="695" class="axis"/>
+<text x="412.50" y="709" class="tick" text-anchor="middle">0.4</text>
+<line x1="520.00" y1="690" x2="520.00" y2="695" class="axis"/>
+<text x="520.00" y="709" class="tick" text-anchor="middle">0.5</text>
+<line x1="627.50" y1="690" x2="627.50" y2="695" class="axis"/>
+<text x="627.50" y="709" class="tick" text-anchor="middle">0.6</text>
+<line x1="735.00" y1="690" x2="735.00" y2="695" class="axis"/>
+<text x="735.00" y="709" class="tick" text-anchor="middle">0.7</text>
+<line x1="842.50" y1="690" x2="842.50" y2="695" class="axis"/>
+<text x="842.50" y="709" class="tick" text-anchor="middle">0.8</text>
+<line x1="950.00" y1="690" x2="950.00" y2="695" class="axis"/>
+<text x="950.00" y="709" class="tick" text-anchor="middle">0.9</text>
+<polyline points="90.00,689.65 197.50,689.23 305.00,688.82 412.50,688.41 520.00,687.94 627.50,687.53 735.00,687.08 842.50,686.60 950.00,686.13" fill="none" stroke="#1769aa" stroke-width="2.5"/>
+<circle cx="90.00" cy="689.65" r="3" fill="#1769aa"/>
+<circle cx="197.50" cy="689.23" r="3" fill="#1769aa"/>
+<circle cx="305.00" cy="688.82" r="3" fill="#1769aa"/>
+<circle cx="412.50" cy="688.41" r="3" fill="#1769aa"/>
+<circle cx="520.00" cy="687.94" r="3" fill="#1769aa"/>
+<circle cx="627.50" cy="687.53" r="3" fill="#1769aa"/>
+<circle cx="735.00" cy="687.08" r="3" fill="#1769aa"/>
+<circle cx="842.50" cy="686.60" r="3" fill="#1769aa"/>
+<circle cx="950.00" cy="686.13" r="3" fill="#1769aa"/>
+<polyline points="90.00,689.57 197.50,689.14 305.00,688.71 412.50,688.27 520.00,687.84 627.50,687.41 735.00,686.98 842.50,686.55 950.00,686.12" fill="none" stroke="#1769aa" stroke-width="2.5" stroke-dasharray="6 4"/>
+<polyline points="90.00,685.25 197.50,684.55 305.00,683.68 412.50,682.10 520.00,679.37 627.50,674.78 735.00,665.92 842.50,640.65 950.00,518.78" fill="none" stroke="#e07a1f" stroke-width="2.5"/>
+<circle cx="90.00" cy="685.25" r="3" fill="#e07a1f"/>
+<circle cx="197.50" cy="684.55" r="3" fill="#e07a1f"/>
+<circle cx="305.00" cy="683.68" r="3" fill="#e07a1f"/>
+<circle cx="412.50" cy="682.10" r="3" fill="#e07a1f"/>
+<circle cx="520.00" cy="679.37" r="3" fill="#e07a1f"/>
+<circle cx="627.50" cy="674.78" r="3" fill="#e07a1f"/>
+<circle cx="735.00" cy="665.92" r="3" fill="#e07a1f"/>
+<circle cx="842.50" cy="640.65" r="3" fill="#e07a1f"/>
+<circle cx="950.00" cy="518.78" r="3" fill="#e07a1f"/>
+<polyline points="90.00,685.18 197.50,684.47 305.00,683.44 412.50,681.85 520.00,679.22 627.50,674.36 735.00,663.88 842.50,633.97 950.00,471.84" fill="none" stroke="#e07a1f" stroke-width="2.5" stroke-dasharray="6 4"/>
+</svg>
