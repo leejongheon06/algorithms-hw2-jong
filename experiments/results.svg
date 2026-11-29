@@ -57,9 +57,9 @@ text{font-family:Arial,sans-serif;fill:#222}
 <circle cx="836.00" cy="180.62" r="3.5" fill="#1769aa"/>
 <circle cx="893.00" cy="172.68" r="3.5" fill="#1769aa"/>
 <circle cx="950.00" cy="164.89" r="3.5" fill="#1769aa"/>
-<line x1="800" y1="73" x2="825" y2="73" stroke="#1769aa" stroke-width="2.5"/>
-<text x="832" y="77" class="legend">Measured</text>
-<polyline points="95.00,283.28 152.00,275.32 209.00,267.34 266.00,259.38 323.00,251.41 380.00,243.43 437.00,235.47 494.00,227.50 551.00,219.53 608.00,211.57 665.00,203.59 722.00,195.62 779.00,187.66 836.00,179.68 893.00,171.72 950.00,163.75" fill="none" stroke="#d1495b" stroke-width="2.5"/>
+<line x1="750" y1="73" x2="775" y2="73" stroke="#1769aa" stroke-width="2.5"/>
+<text x="782" y="77" class="legend">Measured</text>
+<polyline points="95.00,283.28 152.00,275.32 209.00,267.34 266.00,259.38 323.00,251.41 380.00,243.43 437.00,235.47 494.00,227.50 551.00,219.53 608.00,211.57 665.00,203.59 722.00,195.62 779.00,187.66 836.00,179.68 893.00,171.72 950.00,163.75" fill="none" stroke="#d1495b" stroke-width="2.5" stroke-dasharray="6 4"/>
 <circle cx="95.00" cy="283.28" r="3.5" fill="#d1495b"/>
 <circle cx="152.00" cy="275.32" r="3.5" fill="#d1495b"/>
 <circle cx="209.00" cy="267.34" r="3.5" fill="#d1495b"/>
@@ -76,8 +76,8 @@ text{font-family:Arial,sans-serif;fill:#222}
 <circle cx="836.00" cy="179.68" r="3.5" fill="#d1495b"/>
 <circle cx="893.00" cy="171.72" r="3.5" fill="#d1495b"/>
 <circle cx="950.00" cy="163.75" r="3.5" fill="#d1495b"/>
-<line x1="800" y1="73" x2="825" y2="73" stroke="#d1495b" stroke-width="2.5"/>
-<text x="832" y="77" class="legend">Theory</text>
+<line x1="850" y1="73" x2="875" y2="73" stroke="#d1495b" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="882" y="77" class="legend">Theory</text>
 <text x="95" y="430" class="title">Unsuccessful searches: expected alpha</text>
 <line x1="95" y1="710.00" x2="950" y2="710.00" class="grid"/>
 <text x="83" y="714.00" class="tick" text-anchor="end">0</text>
@@ -128,9 +128,9 @@ text{font-family:Arial,sans-serif;fill:#222}
 <circle cx="836.00" cy="531.26" r="3.5" fill="#1769aa"/>
 <circle cx="893.00" cy="518.94" r="3.5" fill="#1769aa"/>
 <circle cx="950.00" cy="506.17" r="3.5" fill="#1769aa"/>
-<line x1="800" y1="428" x2="825" y2="428" stroke="#1769aa" stroke-width="2.5"/>
-<text x="832" y="432" class="legend">Measured</text>
-<polyline points="95.00,697.25 152.00,684.51 209.00,671.75 266.00,659.00 323.00,646.25 380.00,633.49 437.00,620.75 494.00,608.00 551.00,595.25 608.00,582.51 665.00,569.75 722.00,557.00 779.00,544.25 836.00,531.49 893.00,518.75 950.00,506.00" fill="none" stroke="#d1495b" stroke-width="2.5"/>
+<line x1="750" y1="428" x2="775" y2="428" stroke="#1769aa" stroke-width="2.5"/>
+<text x="782" y="432" class="legend">Measured</text>
+<polyline points="95.00,697.25 152.00,684.51 209.00,671.75 266.00,659.00 323.00,646.25 380.00,633.49 437.00,620.75 494.00,608.00 551.00,595.25 608.00,582.51 665.00,569.75 722.00,557.00 779.00,544.25 836.00,531.49 893.00,518.75 950.00,506.00" fill="none" stroke="#d1495b" stroke-width="2.5" stroke-dasharray="6 4"/>
 <circle cx="95.00" cy="697.25" r="3.5" fill="#d1495b"/>
 <circle cx="152.00" cy="684.51" r="3.5" fill="#d1495b"/>
 <circle cx="209.00" cy="671.75" r="3.5" fill="#d1495b"/>
@@ -147,6 +147,6 @@ text{font-family:Arial,sans-serif;fill:#222}
 <circle cx="836.00" cy="531.49" r="3.5" fill="#d1495b"/>
 <circle cx="893.00" cy="518.75" r="3.5" fill="#d1495b"/>
 <circle cx="950.00" cy="506.00" r="3.5" fill="#d1495b"/>
-<line x1="800" y1="428" x2="825" y2="428" stroke="#d1495b" stroke-width="2.5"/>
-<text x="832" y="432" class="legend">Theory</text>
+<line x1="850" y1="428" x2="875" y2="428" stroke="#d1495b" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="882" y="432" class="legend">Theory</text>
 </svg>

@@ -216,9 +216,9 @@ def _render_chart(
                 )
             )
 
-    for attribute, color, label in (
-        (average_attribute, "#1769aa", "Measured"),
-        (theory_attribute, "#d1495b", "Theory"),
+    for attribute, color, label, dash_pattern, legend_x in (
+        (average_attribute, "#1769aa", "Measured", "", right - 200),
+        (theory_attribute, "#d1495b", "Theory", ' stroke-dasharray="6 4"', right - 100),
     ):
         points = " ".join(
             f"{x_position(result.target_load_factor):.2f},"
@@ -227,7 +227,7 @@ def _render_chart(
         )
         lines.append(
             f'<polyline points="{points}" fill="none" stroke="{color}" '
-            'stroke-width="2.5"/>'
+            f'stroke-width="2.5"{dash_pattern}/>'
         )
         for result in results:
             x = x_position(result.target_load_factor)
@@ -236,12 +236,13 @@ def _render_chart(
                 f'<circle cx="{x:.2f}" cy="{y:.2f}" r="3.5" fill="{color}"/>'
             )
         lines.append(
-            f'<line x1="{right - 150}" y1="{top + 18}" '
-            f'x2="{right - 125}" y2="{top + 18}" stroke="{color}" '
-            'stroke-width="2.5"/>'
+            f'<line x1="{legend_x}" y1="{top + 18}" '
+            f'x2="{legend_x + 25}" y2="{top + 18}" stroke="{color}" '
+            f'stroke-width="2.5"{dash_pattern}/>'
         )
         lines.append(
-            f'<text x="{right - 118}" y="{top + 22}" class="legend">{label}</text>'
+            f'<text x="{legend_x + 32}" y="{top + 22}" '
+            f'class="legend">{label}</text>'
         )
     return lines
 
